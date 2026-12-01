@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+actor Docente
+actor "Director de Carrera" as Director
+
+rectangle "Sistema de proyectos" {
+  usecase "Registrar proyecto" as UC1
+  usecase "Actualizar estado de proyecto" as UC2
+  usecase "Consultar proyectos activos" as UC3
+  usecase "Generar reporte de activos" as UC4
+}
+
+Docente --> UC1
+Docente --> UC2
+Docente --> UC3
+Director --> UC3
+Director --> UC4
+UC4 ..> UC3 : <<include>>
+@enduml
