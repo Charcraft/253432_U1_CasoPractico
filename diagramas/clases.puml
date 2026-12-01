@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+class Proyecto {
+  - folio: String
+  - titulo: String
+  - fechaInicio: String
+  - fechaFin: String
+  - estado: String
+  + Proyecto(folio: String, titulo: String, fechaInicio: String, fechaFin: String, estado: String)
+  + getFolio(): String
+  + getTitulo(): String
+  + getFechaInicio(): String
+  + getFechaFin(): String
+  + getEstado(): String
+  + setEstado(estado): void
+  + estaActivo(): boolean
+  + toString(): String
+}
+
+class Academia {
+  - proyectos: Proyecto[]
+  - total: int
+  + Academia()
+  + agregar(nuevo: Proyecto): boolean
+  + buscar(folio: String): Proyecto
+  + listarActivos(): Proyecto[]
+  + cambiarEstado(folio: String, nuevoEstado: String): boolean
+  + actualizarTerminados(fechaHoy: String): int
+  + getTotal(): int
+}
+
+class Principal {
+  + main(args: String[]): void
+}
+
+Academia "1" *-- "0..10" Proyecto : contiene
+Principal ..> Academia : usa
+@enduml
