@@ -1,38 +1,57 @@
 @startuml
 !pragma layout smetana
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classBackgroundColor #F8FAFC
+skinparam classBorderColor #2B4C7E
+skinparam classHeaderBackgroundColor #E6EEF8
+skinparam arrowColor #333333
+
 class Proyecto {
-  - folio: String
-  - titulo: String
-  - fechaInicio: String
-  - fechaFin: String
-  - estado: String
+  - folio : String
+  - titulo : String
+  - fechaInicio : String
+  - fechaFin : String
+  - estado : String
+  --
   + Proyecto(folio: String, titulo: String, fechaInicio: String, fechaFin: String, estado: String)
-  + getFolio(): String
-  + getTitulo(): String
-  + getFechaInicio(): String
-  + getFechaFin(): String
-  + getEstado(): String
-  + setEstado(estado): void
-  + estaActivo(): boolean
-  + toString(): String
+  + getFolio() : String
+  + getTitulo() : String
+  + getFechaInicio() : String
+  + getFechaFin() : String
+  + getEstado() : String
+  + setEstado(estado: String) : void
+  + estaActivo() : boolean
+  + {static} esEstadoValido(estado: String) : boolean
+  + {static} esFechaValida(fecha: String) : boolean
+  + toString() : String
 }
 
 class Academia {
-  - proyectos: Proyecto[]
-  - total: int
+  + {static} CAPACIDAD_MAXIMA : int = 10
+  - proyectos : Proyecto[]
+  - total : int
+  --
   + Academia()
-  + agregar(nuevo: Proyecto): boolean
-  + buscar(folio: String): Proyecto
-  + listarActivos(): Proyecto[]
-  + cambiarEstado(folio: String, nuevoEstado: String): boolean
-  + actualizarTerminados(fechaHoy: String): int
-  + getTotal(): int
+  + agregar(nuevo: Proyecto) : boolean
+  + buscar(folio: String) : Proyecto
+  + listarTodos() : Proyecto[]
+  + listarActivos() : Proyecto[]
+  + cambiarEstado(folio: String, nuevoEstado: String) : boolean
+  + actualizarTerminados(fechaHoy: String) : int
+  + generarReporteActivos() : String
+  + getTotal() : int
+  + getCapacidad() : int
 }
 
 class Principal {
-  + main(args: String[]): void
+  --
+  + {static} main(args: String[]) : void
 }
 
-Academia "1" *-- "0..10" Proyecto : contiene
-Principal ..> Academia : usa
+Academia "1" *-- "0..10" Proyecto : contiene >
+Principal ..> Academia : usa >
+Principal ..> Proyecto : valida / instancia >
 @enduml
