@@ -1,5 +1,5 @@
 @startuml
-!pragma layout smetana
+skinparam dpi 220
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 skinparam defaultFontName Arial

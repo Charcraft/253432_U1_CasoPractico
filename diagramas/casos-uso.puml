@@ -1,37 +1,40 @@
 @startuml
-!pragma layout smetana
 left to right direction
+skinparam dpi 220
 skinparam shadowing false
 skinparam actorStyle stick
 skinparam defaultFontName Arial
 skinparam defaultFontSize 13
 skinparam packageBorderColor #2B4C7E
+skinparam packageFontStyle bold
 skinparam usecaseBackgroundColor #F4F7FB
 skinparam usecaseBorderColor #2B4C7E
 skinparam arrowColor #333333
+skinparam nodesep 25
+skinparam ranksep 45
 
 actor "Docente" as Docente
 actor "Director de Carrera" as Director
 
 rectangle "Sistema de Gestión de Proyectos de la Academia" {
   usecase "UC1. Registrar proyecto" as UC1
-  usecase "UC2. Consultar proyectos activos" as UC2
-  usecase "UC3. Buscar proyecto por folio" as UC3
-  usecase "UC4. Cambiar estado de proyecto" as UC4
-  usecase "UC5. Actualizar terminados por fecha" as UC5
-  usecase "UC6. Generar reporte de proyectos activos" as UC6
+  usecase "UC2. Cambiar estado\nde proyecto" as UC2
+  usecase "UC3. Actualizar terminados\npor fecha" as UC3
+  usecase "UC4. Buscar proyecto\npor folio" as UC4
+  usecase "UC5. Consultar proyectos\nactivos" as UC5
+  usecase "UC6. Generar reporte\nde proyectos activos" as UC6
 }
 
-Docente --> UC1
-Docente --> UC2
-Docente --> UC3
-Docente --> UC4
-Docente --> UC5
+Docente -- UC1
+Docente -- UC2
+Docente -- UC3
+Docente -- UC4
+Docente -- UC5
 
-Director --> UC2
-Director --> UC3
-Director --> UC6
+UC4 -- Director
+UC5 -- Director
+UC6 -- Director
 
-UC4 ..> UC3 : <<include>>
-UC6 ..> UC2 : <<include>>
+UC2 ..> UC4 : <<include>>
+UC6 ..> UC5 : <<include>>
 @enduml
